@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Bloques - Construcción</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            width: 350px;
+            text-align: center;
+        }
+        h2 { color: #333; margin-bottom: 1.5rem; }
+        .input-group { margin-bottom: 1rem; text-align: left; }
+        label { display: block; font-weight: bold; margin-bottom: 0.5rem; color: #555; }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover { background-color: #2ecc71; }
+        .result {
+            margin-top: 1.5rem;
+            padding: 15px;
+            background-color: #e8f5e9;
+            border-radius: 6px;
+            display: none;
+        }
+        .result span { font-size: 1.5rem; font-weight: bold; color: #2e7d32; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Calculadora de Bloques</h2>
+    
+    <div class="input-group">
+        <label for="largo">Largo de la pared (m)</label>
+        <input type="number" id="largo" placeholder="Ej: 10" step="0.01">
+    </div>
+
+    <div class="input-group">
+        <label for="alto">Alto de la pared (m)</label>
+        <input type="number" id="alto" placeholder="Ej: 2.5" step="0.01">
+    </div>
+
+    <button onclick="calcular()">Calcular Cantidad</button>
+
+    <div id="resultado" class="result">
+        La cantidad estimada es:<br>
+        <span id="cantidad">0</span> bloques
+    </div>
+</div>
+
+<script>
+    function calcular() {
+        const largo = document.getElementById('largo').value;
+        const alto = document.getElementById('alto').value;
+
+        if (largo > 0 && alto > 0) {
+            // Según el video:
+            // Cantidad horizontal = Largo / 0.40
+            // Cantidad vertical = Alto / 0.20
+            
+            const cantHorizontal = largo / 0.40;
+            const cantVertical = alto / 0.20;
+            const total = cantHorizontal * cantVertical;
+
+            document.getElementById('cantidad').innerText = Math.ceil(total);
+            document.getElementById('resultado').style.display = 'block';
+        } else {
+            alert("Por favor, ingresa valores válidos.");
+        }
+    }
+</script>
+
+</body>
+</html>
